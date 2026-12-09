@@ -86,8 +86,8 @@ export function FilePreview(props: any) {
                   }}
                 >
                   <IonSelectOption value="jc">{locationMap.get('jc')}</IonSelectOption>
-                  <IonSelectOption value="nw">{locationMap.get('nw')}</IonSelectOption>
                   <IonSelectOption value="nb">{locationMap.get('nb')}</IonSelectOption>
+                  <IonSelectOption value="nw">{locationMap.get('nw')}</IonSelectOption>
                   <IonSelectOption value="np">{locationMap.get('np')}</IonSelectOption>
                   <IonSelectOption value="pa">{locationMap.get('pa')}</IonSelectOption>
                   <IonSelectOption value="tr">{locationMap.get('tr')}</IonSelectOption>

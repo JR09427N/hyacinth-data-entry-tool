@@ -1,7 +1,7 @@
 export const locationMap: Map<string, string> = new Map([
   ['jc', 'Jersey City'],
-  ['nw', 'Newark'],
   ['nb', 'New Brunswick'],
+  ['nw', 'Newark'],
   ['np', 'North Plainfield'],
   ['pa', 'Paterson'],
   ['tr', 'Trenton'],
