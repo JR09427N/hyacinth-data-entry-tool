@@ -3,10 +3,19 @@ import { AppliedRow } from './rules';
 export const getFromLocalStorage = (
   month: string,
   location: string,
-): { completed: Set<string>; data: Map<string, AppliedRow[]> } => {
-  const stored = JSON.parse(localStorage.getItem(month + ':' + location) ?? '');
+): { completed: Set<string>; data: Map<string, AppliedRow[]> } | null => {
+  const raw = localStorage.getItem(month + ':' + location);
+  if (!raw) return null;
 
-  return stored;
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      completed: new Set<string>(parsed.completed ?? []),
+      data: new Map<string, AppliedRow[]>(parsed.data ?? []),
+    };
+  } catch {
+    return null;
+  }
 };
 
 export const setToLocalStorage = (
