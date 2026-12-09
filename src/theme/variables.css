@@ -1,0 +1,10 @@
+:root {
+  --regular-weight: 400;
+  --medium-weight: 500;
+  --semi-bold-weight: 600;
+  --bold-weight: 700;
+  --extra-bold-weight: 800;
+
+  --upload-red: #ff2400;
+  --btn-blue: #641fff;
+}
