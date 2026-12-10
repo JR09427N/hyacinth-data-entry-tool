@@ -7,6 +7,7 @@ import { monthMap } from '../functions/month';
 import { useContext } from 'react';
 import { Context } from '../context/context';
 import { getFromLocalStorage } from '../functions/save';
+import { Select } from './Select';
 
 export function FilePreview(props: any) {
   const { setFile, file } = useContext(Context);
@@ -67,7 +68,7 @@ export function FilePreview(props: any) {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-            <IonList>
+            {/* <IonList>
               <IonItem lines="none" style={{ width: 'fit-content' }}>
                 <IonSelect
                   aria-label="Location"
@@ -93,9 +94,9 @@ export function FilePreview(props: any) {
                   <IonSelectOption value="tr">{locationMap.get('tr')}</IonSelectOption>
                 </IonSelect>
               </IonItem>
-            </IonList>
+            </IonList> */}
 
-            <IonList>
+            {/* <IonList>
               <IonItem lines="none" style={{ width: 'fit-content' }}>
                 <IonSelect
                   aria-label="Month"
@@ -127,7 +128,11 @@ export function FilePreview(props: any) {
                   <IonSelectOption value="dec">{monthMap.get('dec')}</IonSelectOption>
                 </IonSelect>
               </IonItem>
-            </IonList>
+            </IonList> */}
+
+            <Select label={'Location'} setValue={props.setLocation} value={props.location} options={locationMap} />
+
+            <Select label={'Month'} setValue={props.setMonth} value={props.month} options={monthMap} />
           </div>
 
           <button

@@ -8,12 +8,13 @@ import triangle from '../assets/black-triangle.svg';
 import { useNavigate } from 'react-router';
 import { Context } from '../context/context';
 import { AppliedRow } from '../functions/rules';
+import { Select } from './Select';
 
 export function SearchSaved(props: any) {
   const navigate = useNavigate();
   const [searchMonth, setSearchMonth] = useState<string | null>(null);
   const [searchLocation, setSearchLocation] = useState<string | null>(null);
-  const [hasStored, setHasStored] = useState(false);
+  const [hasStored, setHasStored] = useState<boolean | null>(null);
   const { setClientData, setSelected, toastMessage, setToastMessage } = useContext(Context);
 
   const handleSearchClicked = () => {
@@ -56,7 +57,11 @@ export function SearchSaved(props: any) {
   };
 
   useEffect(() => {
-    setHasStored(false);
+    if (searchLocation && searchMonth) {
+      handleSearchClicked();
+    } else {
+      setHasStored(null);
+    }
   }, [searchLocation, searchMonth]);
 
   return (
@@ -83,67 +88,9 @@ export function SearchSaved(props: any) {
         </h1>
         <div>
           <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-            <IonList>
-              <IonItem lines="none" style={{ width: 'fit-content' }}>
-                <IonSelect
-                  aria-label="Location"
-                  placeholder="Location"
-                  value={searchLocation}
-                  onIonChange={(e) => setSearchLocation(e.detail.value)}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    width: 'fit-content',
-                    height: '40px',
-                    padding: '10px 20px',
-                    border: '3px solid rgba(0, 0, 0, 0.7)',
-                    borderRadius: '10px',
-                  }}
-                >
-                  <IonSelectOption value="jc">{locationMap.get('jc')}</IonSelectOption>
-                  <IonSelectOption value="nb">{locationMap.get('nb')}</IonSelectOption>
-                  <IonSelectOption value="nw">{locationMap.get('nw')}</IonSelectOption>
-                  <IonSelectOption value="np">{locationMap.get('np')}</IonSelectOption>
-                  <IonSelectOption value="pa">{locationMap.get('pa')}</IonSelectOption>
-                  <IonSelectOption value="tr">{locationMap.get('tr')}</IonSelectOption>
-                </IonSelect>
-              </IonItem>
-            </IonList>
+            <Select label={'Location'} setValue={setSearchLocation} value={searchLocation} options={locationMap} />
 
-            <IonList>
-              <IonItem lines="none" style={{ width: 'fit-content' }}>
-                <IonSelect
-                  aria-label="Month"
-                  placeholder="Month"
-                  value={searchMonth}
-                  onIonChange={(e) => setSearchMonth(e.detail.value)}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    width: 'fit-content',
-                    height: '40px',
-                    padding: '10px 20px',
-                    border: '3px solid rgba(0, 0, 0, 0.7)',
-                    borderRadius: '10px',
-                  }}
-                >
-                  <IonSelectOption value="jan">{monthMap.get('jan')}</IonSelectOption>
-                  <IonSelectOption value="feb">{monthMap.get('feb')}</IonSelectOption>
-                  <IonSelectOption value="mar">{monthMap.get('mar')}</IonSelectOption>
-                  <IonSelectOption value="apr">{monthMap.get('apr')}</IonSelectOption>
-                  <IonSelectOption value="may">{monthMap.get('may')}</IonSelectOption>
-                  <IonSelectOption value="jun">{monthMap.get('jun')}</IonSelectOption>
-                  <IonSelectOption value="jul">{monthMap.get('jul')}</IonSelectOption>
-                  <IonSelectOption value="aug">{monthMap.get('aug')}</IonSelectOption>
-                  <IonSelectOption value="sep">{monthMap.get('sep')}</IonSelectOption>
-                  <IonSelectOption value="oct">{monthMap.get('oct')}</IonSelectOption>
-                  <IonSelectOption value="nov">{monthMap.get('nov')}</IonSelectOption>
-                  <IonSelectOption value="dec">{monthMap.get('dec')}</IonSelectOption>
-                </IonSelect>
-              </IonItem>
-            </IonList>
+            <Select label={'Month'} setValue={setSearchMonth} value={searchMonth} options={monthMap} />
           </div>
         </div>
         <button
@@ -164,7 +111,7 @@ export function SearchSaved(props: any) {
         </button>
       </div>
 
-      {hasStored && (
+      {hasStored ? (
         <>
           <div
             style={{
@@ -228,7 +175,14 @@ export function SearchSaved(props: any) {
             onDidDismiss={({ detail }) => console.log(`Dismissed with role: ${detail.role}`)}
           ></IonAlert>
         </>
-      )}
+      ) : hasStored === false && searchLocation && searchMonth ? (
+        <p style={{ margin: '0 0 30px 0', fontWeight: 'var(--semi-bold-weight)', color: 'rgba(0, 0, 0, 0.6)' }}>
+          No saved progress for:{' '}
+          <span style={{ color: 'rgba(0, 0, 0, 0.8)' }}>
+            {locationMap.get(searchLocation) + ' ' + monthMap.get(searchMonth)}
+          </span>
+        </p>
+      ) : null}
 
       <IonToast isOpen={toastMessage !== ''} message={toastMessage} duration={3000}></IonToast>
     </>
