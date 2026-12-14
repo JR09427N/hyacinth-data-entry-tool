@@ -75,6 +75,12 @@ export function directSectionToRule(section: ServiceSection): AppliedRow[] {
     });
 
     return appliedRows;
+  } else if (section.service.includes('Housing Services')) {
+    const appliedRows: AppliedRow[] = section.rows.map((row: UnbilledRow) => {
+      return houRules(row);
+    });
+
+    return appliedRows;
   } else {
     return [];
   }
