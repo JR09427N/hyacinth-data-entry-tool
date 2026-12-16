@@ -52,6 +52,7 @@ export function DataList(props: any) {
     const savedObj = {
       data: [...clientData],
       completed: [...props.selected],
+      filename: filename,
     };
 
     setToLocalStorage(props.month ?? '', props.location ?? '', savedObj);
@@ -79,7 +80,7 @@ export function DataList(props: any) {
                 flexDirection: 'column',
               }}
             >
-              <div className="element-of-data">
+              <div className="element-of-data" style={{ backgroundColor: '#F2F2F2' }}>
                 <p className="title">Date</p>
                 <p className="value">{row.date}</p>
               </div>
@@ -87,7 +88,7 @@ export function DataList(props: any) {
                 <p className="title">Contract</p>
                 <p className="value">{row.contract}</p>
               </div>
-              <div className="element-of-data">
+              <div className="element-of-data" style={{ backgroundColor: '#F2F2F2' }}>
                 <p className="title">Service Category</p>
                 <p className="value">{row.service_category}</p>
               </div>
@@ -97,17 +98,41 @@ export function DataList(props: any) {
                   {row.service_name}
                 </p>
               </div>
-              <div className="element-of-data">
+              <div className="element-of-data" style={{ backgroundColor: '#F2F2F2' }}>
                 <p className="title">Units</p>
-                <p className="value">{row.units}</p>
+                <p className="value" style={{ opacity: 0.2 }}>
+                  {row.units}
+                </p>
               </div>
               <div className="element-of-data">
                 <p className="title">Price</p>
-                <p className="value">{row.price}</p>
+                <p
+                  className="value"
+                  style={{
+                    opacity:
+                      row.service_category.includes('Emergency Financial Assistance') ||
+                      row.service_category.includes('Transportation')
+                        ? 1
+                        : 0.2,
+                  }}
+                >
+                  {row.price}
+                </p>
               </div>
-              <div className="element-of-data">
+              <div className="element-of-data" style={{ backgroundColor: '#F2F2F2' }}>
                 <p className="title">Total</p>
-                <p className="value">{row.total}</p>
+                <p
+                  className="value"
+                  style={{
+                    opacity:
+                      row.service_category.includes('Emergency Financial Assistance') ||
+                      row.service_category.includes('Transportation')
+                        ? 1
+                        : 0.2,
+                  }}
+                >
+                  {row.total}
+                </p>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>

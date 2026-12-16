@@ -52,7 +52,7 @@ const Data: React.FC = () => {
           style={{
             display: 'flex',
             flexDirection: 'column',
-            padding: '50px 100px 0',
+            padding: '30px 100px 0',
             minWidth: '738px',
             width: '51vw',
           }}

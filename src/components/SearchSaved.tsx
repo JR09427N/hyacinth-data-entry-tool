@@ -15,7 +15,7 @@ export function SearchSaved(props: any) {
   const [searchMonth, setSearchMonth] = useState<string | null>(null);
   const [searchLocation, setSearchLocation] = useState<string | null>(null);
   const [hasStored, setHasStored] = useState<boolean | null>(null);
-  const { setClientData, setSelected, toastMessage, setToastMessage } = useContext(Context);
+  const { setClientData, setSelected, toastMessage, setToastMessage, setFilename, filename } = useContext(Context);
 
   const handleSearchClicked = () => {
     if (!searchLocation || !searchMonth) return;
@@ -33,6 +33,9 @@ export function SearchSaved(props: any) {
 
       const completedSet: Set<string> = new Set(stored.completed);
       setSelected(completedSet);
+
+      const name: string | null = stored.filename;
+      setFilename(name);
     } else {
       setClientData(new Map());
       setSelected(new Set<string>());
@@ -117,7 +120,7 @@ export function SearchSaved(props: any) {
             style={{
               display: 'flex',
               flexDirection: 'row',
-              alignItems: 'center',
+              alignItems: 'start',
               gap: '9.3vw',
               padding: '20px',
               border: '2px solid rgba(0, 0, 0, 0.4)',
@@ -126,20 +129,25 @@ export function SearchSaved(props: any) {
               margin: '0 0 30px 0',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                fontSize: '16px',
-                fontWeight: 'var(--medium-weight)',
-                opacity: 0.4,
-              }}
-            >
-              <p>{'Location: ' + locationMap.get(searchLocation ?? '')}</p>
-              <p>{'Month: ' + monthMap.get(searchMonth ?? '')}</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              <p style={{ fontSize: '24px', fontWeight: 'var(--semi-bold-weight)' }}>{filename}</p>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  fontSize: '16px',
+                  fontWeight: 'var(--medium-weight)',
+                  opacity: 0.4,
+                }}
+              >
+                <p>{'Location: ' + locationMap.get(searchLocation ?? '')}</p>
+                <p>{'Month: ' + monthMap.get(searchMonth ?? '')}</p>
+              </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '20px' }}>
+            <div
+              style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '20px', margin: '4px 0 0 0' }}
+            >
               <button id="present-alert">
                 <img src={trash} style={{ width: '20px' }} />
               </button>

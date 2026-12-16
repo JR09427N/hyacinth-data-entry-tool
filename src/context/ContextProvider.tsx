@@ -19,6 +19,14 @@ export default function ContextProvider({ children }: Props) {
     }, 3000);
   }, [toastMessage]);
 
+  useEffect(() => {
+    if (file) {
+      setFilename(file.name);
+    } else {
+      setFilename('');
+    }
+  }, [file]);
+
   return (
     <Context.Provider
       value={{

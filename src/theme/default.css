@@ -119,3 +119,14 @@ input[type='checkbox'] {
     transition-duration: 0.01ms !important;
   }
 }
+
+table,
+th,
+td {
+  border: 2px solid #ccc;
+  text-align: center;
+}
+
+th {
+  background-color: #ebebeb;
+}

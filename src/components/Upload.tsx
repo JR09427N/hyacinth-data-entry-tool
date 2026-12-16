@@ -76,7 +76,7 @@ export function Upload(props: any) {
               to Upload
             </h1>
             <p style={{ fontSize: '26px', fontWeight: 'var(--medium-weight)', opacity: 0.4 }}>
-              Upload the PDF containing unbilled client data
+              Upload the PDF containing community based data
             </p>
           </div>
         </div>

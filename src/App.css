@@ -27,6 +27,7 @@ ion-accordion.accordion-expanding ion-item[slot='header'] {
 
 .element-of-data .value {
   color: #000000;
+  font-family: 'Lato', sans-serif;
 }
 
 .pdf-data .title {
@@ -37,4 +38,12 @@ ion-accordion.accordion-expanding ion-item[slot='header'] {
 .pdf-data .value {
   font-size: 12px;
   color: #ffffff;
+}
+
+.copy-btn:active {
+  opacity: 0.4;
+}
+
+td {
+  font-family: 'Lato', sans-serif;
 }

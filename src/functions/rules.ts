@@ -39,8 +39,6 @@ export function applyRules(parsed: ServiceSection[]): Map<string, AppliedRow[]> 
 
   const sortedClients = new Map([...client_rows.entries()].sort(([a], [b]) => a.localeCompare(b)));
 
-  console.log('client rows:', sortedClients);
-
   return sortedClients;
 }
 

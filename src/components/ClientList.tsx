@@ -18,6 +18,8 @@ interface Props {
 
 export function ClientList(props: Props) {
   const { setToastMessage, toastMessage } = useContext(Context);
+  const [totalEncounters, setTotalEncounters] = useState<number>(0);
+  const [totalClients, setTotalClients] = useState<number>(0);
 
   function areAllElementsPresent(target: Iterable<string>, source: Iterable<string>): boolean {
     const t = Array.from(target);
@@ -43,8 +45,20 @@ export function ClientList(props: Props) {
       return () => el.removeEventListener('click', handler);
     }, [text, onCopy]);
 
+    useEffect(() => {
+      if (props.data.size === 0) return;
+
+      let total_encounters = 0;
+      props.data.forEach((value, key) => {
+        total_encounters += value.length;
+      });
+
+      setTotalEncounters(total_encounters);
+      setTotalClients(props.data.size);
+    }, [props.data]);
+
     return (
-      <button ref={ref}>
+      <button ref={ref} className="copy-btn">
         <img src={copy} />
       </button>
     );
@@ -52,8 +66,23 @@ export function ClientList(props: Props) {
 
   return (
     <>
-      <p>{'Location: ' + locationMap.get(props.location ?? '')}</p>
-      <p>{'Month: ' + monthMap.get(props.month ?? '')}</p>
+      <table style={{ margin: '0 0 20px 0' }}>
+        <tbody>
+          <tr>
+            <th>Location</th>
+            <th>Month</th>
+            <th># of Clients</th>
+            <th># of Encounters</th>
+          </tr>
+          <tr>
+            <td>{locationMap.get(props.location ?? '')}</td>
+            <td>{monthMap.get(props.month ?? '')}</td>
+            <td>{totalClients}</td>
+            <td>{totalEncounters}</td>
+          </tr>
+        </tbody>
+      </table>
+
       <IonAccordionGroup>
         {Array.from(props.data.entries()).map(([key, value]) => {
           const allSelected = areAllElementsPresent(
